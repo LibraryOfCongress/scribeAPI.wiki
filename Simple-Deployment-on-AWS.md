@@ -132,7 +132,7 @@ Scribe container will fail because of user account is not set up in Mongo.
 
 SSH into MongoDB container first:
 ```
-docker exec -it mongodb_1 bash
+docker exec -it ec2user_mongodb_1 bash
 ```
 
 ```
