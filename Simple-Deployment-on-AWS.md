@@ -104,7 +104,7 @@ mongodb:
   image: mongo:2.4
   volumes:
     - /mnt/data/db:/data/db
-  command: mongod --auth
+  command: mongod --auth --setParameter textSearchEnabled=true
 
 scribe:
   image: tongwang/scribeapi_loc:latest
@@ -195,4 +195,3 @@ It can also log to syslog (`/var/log/syslog`). Add the following to `docker-comp
 logging:
   driver: syslog
 ```
-
