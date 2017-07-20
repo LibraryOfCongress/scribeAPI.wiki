@@ -69,7 +69,8 @@ sudo chown ec2-user:ec2-user /mnt/data/
 
 To automatically mount an EBS volume upon starting an Amazon EC2 Linux instance, make an entry to `/etc/fstab`:
 ```
-/dev/xvdf   /mnt/data   ext4    defaults,nofail        0       2
+sudo
+echo "/dev/xvdf   /mnt/data   ext4    defaults,nofail        0       2" >> /etc/fstab
 ```
 
 To unmount:
