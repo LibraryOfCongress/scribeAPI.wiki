@@ -102,7 +102,10 @@ Create file `docker-compose.yml` with following content (see file `docker-compos
 
 ```
 mongodb:
-  image: mongo:2.4
+  image: mongo:2.6
+  ulimits:
+    nproc: 64000
+    nofile: 64000
   volumes:
     - /mnt/data/db:/data/db
   command: mongod --auth --setParameter textSearchEnabled=true
