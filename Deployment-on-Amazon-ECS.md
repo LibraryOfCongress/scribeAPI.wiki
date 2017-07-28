@@ -56,6 +56,6 @@ Click "Configure ELB" button to set up Elastic load balancing:
 * Listener port: 80:HTTP
 * Target group name: (the target group you created in your Application Load Balancer)
 
-
+Now the application can be reached by the DNS name of your load balancer.
 
 
