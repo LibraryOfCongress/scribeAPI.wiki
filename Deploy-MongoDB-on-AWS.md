@@ -49,6 +49,12 @@ dbpath = /data
 logpath = /log/mongod.log
 ```
 
+In addition, remove or comment out the following lines in order to listen on all network interfaces:
+```
+# Listen to local interface only. Comment out to listen on all interfaces.
+#bind_ip=127.0.0.1
+```
+
 By default Amazon Linux uses ulimit settings that are not appropriate for MongoDB. To setup [proper ulimit](https://docs.mongodb.com/manual/reference/ulimit/), run:
 
 ```
@@ -75,6 +81,8 @@ To start mongod, issue the following command:
 ```
 sudo service mongod start
 ```
+
+Finally, create an Elastic IP and associate it with this EC2 instance so that it has a static IP.
 
 # Replica Set Deployment on AWS
 This section is based on [Deploy a Highly-Available MongoDB Replica Set on AWS](https://eladnava.com/deploy-a-highly-available-mongodb-replica-set-on-aws/).
