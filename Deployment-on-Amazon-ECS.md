@@ -1,4 +1,8 @@
-# Deploy Scribe Web App on Amazon ECS 
+# Deploy Scribe Web App on Amazon ECS
+
+## Centralized Container Logs
+Create CloudWatch Log Group named `scribe-log-group`, set Expire Events After to something appropriate, for example 1 week.
+ 
 ## Create Task Definition
 Create a task definition with the following settings:
 
@@ -19,6 +23,10 @@ Within the Container Definitions section, create a container:
   * SECRET_KEY_BASE_TOKEN=
   * GOOGLE_ID=
   * GOOGLE_SECRET=
+* Log driver: awslogs
+  * awslogs-group: scribe-log-group (the one you just created)
+  * awslogs-region: us-east-1
+  * awslogs-stream-prefix: (e.g. scribe)
 
 ## Create an ECS Cluster
 Create a Cluster with the following settings:
@@ -57,5 +65,4 @@ Click "Configure ELB" button to set up Elastic load balancing:
 * Target group name: (the target group you created in your Application Load Balancer)
 
 Now the application can be reached by the DNS name of your load balancer.
-
 
