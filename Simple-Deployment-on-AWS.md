@@ -4,7 +4,7 @@
 
 ```
 # build and tag as the latest and a specific version
-docker build -t tongwang/scribeapi_loc:latest -t tongwang/scribeapi_loc:v1.0 .
+docker build -t tongwang/scribeapi_loc:latest -t tongwang/scribeapi_loc:1.0 .
 
 # push the image to Docker Hub
 docker login
