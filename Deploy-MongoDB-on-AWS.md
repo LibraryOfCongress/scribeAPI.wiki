@@ -92,7 +92,7 @@ Create a new Event Rule in CloudWatch:
 1. For Event Source, select "Schedule", then select "Cron expression", enter "0 6 * * ? *" (8am UTC)
 1. For Target, choose Add target and then select EC2 Create Snapshot API call. Enter EDB Volume Id for the data volume.
 
-Click "Configure details", enter name "mongodb_data_backup", and description.
+Click "Configure details", enter name "mongodb_data_backup", and description. For AWS permissions, choose the option to create a new role.
 
 
 # Replica Set Deployment on AWS
