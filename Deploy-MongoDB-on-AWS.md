@@ -85,6 +85,16 @@ sudo chkconfig mongod on
 
 Finally, create an Elastic IP and associate it with this EC2 instance so that it has a static IP.
 
+## Backup
+This section is based on [Tutorial: Schedule Automated EBS Snapshots Using CloudWatch Events](http://docs.aws.amazon.com/AmazonCloudWatch/latest/events/TakeScheduledSnapshot.html)
+
+Create a new Event Rule in CloudWatch:
+1. For Event Source, select "Schedule", then select "Cron expression", enter "0 6 * * ? *" (8am UTC)
+1. For Target, choose Add target and then select EC2 Create Snapshot API call. Enter EDB Volume Id for the data volume.
+
+Click "Configure details", enter name "mongodb_data_backup", and description.
+
+
 # Replica Set Deployment on AWS
 This section is based on [Deploy a Highly-Available MongoDB Replica Set on AWS](https://eladnava.com/deploy-a-highly-available-mongodb-replica-set-on-aws/).
 
