@@ -78,6 +78,11 @@ To start mongod, issue the following command:
 sudo service mongod start
 ```
 
+To have MongoDB startup automatically at boot issue the following command:
+```
+sudo chkconfig mongod on
+```
+
 Finally, create an Elastic IP and associate it with this EC2 instance so that it has a static IP.
 
 # Replica Set Deployment on AWS
