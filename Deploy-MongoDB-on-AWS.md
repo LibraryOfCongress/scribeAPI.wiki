@@ -1,7 +1,7 @@
 # Manual Deployment on a single EC2 Instance
 The instruction is based on [Amazon EC2](https://docs.mongodb.com/ecosystem/platforms/amazon-ec2/).
 
-Create an instance of Amazon Linux of type `m4.xlarge`, which by default is EBS-optimized, with individual PIOPS EBS volumes: 100GiB 5000 IOPS `/dev/xvdb` for data, 25GiB IOPS 250 `/dev/xvdc` for journal, 10 GiB IOPS 100 `/dev/xvdd` for log.
+Create an instance of Amazon Linux of type `m4.xlarge` (or `m4.4xlarge`), which by default is EBS-optimized, with individual PIOPS EBS volumes: 160GiB 5000 IOPS `/dev/xvdb` for data, 10 GiB 100 IOPS `/dev/xvdc` for log. We put data and journal in the same volume for ease of backup.
 
 Now SSH into the instance, install MongoDB 2.6:
 
@@ -20,26 +20,22 @@ sudo yum -y update && sudo yum install -y mongodb-org-server \
     mongodb-org-shell mongodb-org-tools
 ```
 
-Next, create/configure the mount points, mount each volume, set ownership (MongoDB runs under the mongod user/group), and set the `/journal` link:
+Next, create/configure the mount points, mount each volume, set ownership (MongoDB runs under the mongod user/group):
 
 ```
-sudo mkdir /data /log /journal
+sudo mkdir /data /log
 
 sudo mkfs.ext4 /dev/xvdb
 sudo mkfs.ext4 /dev/xvdc
-sudo mkfs.ext4 /dev/xvdd
 
 echo '/dev/xvdb /data ext4 defaults,auto,noatime,noexec 0 0
-/dev/xvdc /journal ext4 defaults,auto,noatime,noexec 0 0
-/dev/xvdd /log ext4 defaults,auto,noatime,noexec 0 0' | sudo tee -a /etc/fstab
+/dev/xvdc /log ext4 defaults,auto,noatime,noexec 0 0' | sudo tee -a /etc/fstab
 
 sudo mount /data
-sudo mount /journal
 sudo mount /log
 
-sudo chown mongod:mongod /data /journal /log
+sudo chown mongod:mongod /data /log
 
-sudo ln -s /journal /data/journal
 ```
 
 Now configure the following MongoDB parameters by editing the configuration file `/etc/mongod.conf` so that it contains the following:
