@@ -175,6 +175,20 @@ rake project:load[loc]
 rake project:create_lc_indexes
 ```
 
+You can also load project content, workflow or subjects only:
+```
+rake project:load[loc,content]
+rake project:load[loc,workflows]
+rake project:load[loc,subjects]
+```
+
+Before load a large set of subjects, create the following indexes in mongodb:
+
+```
+db.subjects.createIndex({subject_set_id: 1, "location.standard": 1, type: 1})
+db.subject_sets.createIndex({group_id: 1, key: 1})
+```
+
 Restart:
 ```
 docker-compose restart
