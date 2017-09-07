@@ -14,7 +14,7 @@ Within the Container Definitions section, create a container:
 * Container Name: scribe-web-app
 * Image: (examples: `tongwang/scribeapi_loc:1.0` or `1234566789012.dkr.ecr.us-east-1.amazonaws.com/scribeapi_loc:1.0`)
 * CPU Units: 1024
-* Hard/Soft memory limits (MB): 1000
+* Hard/Soft memory limits (MB): 4000/500
 * Port Mappings: 0:80
 * Environment Variables: 
   * RAILS_ENV=production
@@ -65,4 +65,3 @@ Click "Configure ELB" button to set up Elastic load balancing:
 * Target group name: (the target group you created in your Application Load Balancer)
 
 Now the application can be reached by the DNS name of your load balancer.
-
