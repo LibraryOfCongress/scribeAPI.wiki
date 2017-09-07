@@ -45,8 +45,10 @@ dbpath = /data
 logpath = /log/mongod.log
 ```
 
-In addition, remove or comment out the following lines in order to listen on all network interfaces:
+In addition, remove or comment out the following lines in order to enable authentication and listen on all network interfaces:
 ```
+auth=true
+
 # Listen to local interface only. Comment out to listen on all interfaces.
 #bind_ip=127.0.0.1
 ```
