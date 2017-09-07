@@ -12,7 +12,7 @@ Create a task definition with the following settings:
 Within the Container Definitions section, create a container:
 
 * Container Name: scribe-web-app
-* Image: (examples: `tongwang/scribeapi_loc` or `1234566789012.dkr.ecr.us-east-1.amazonaws.com/scribeapi_loc`)
+* Image: (examples: `tongwang/scribeapi_loc:1.0` or `1234566789012.dkr.ecr.us-east-1.amazonaws.com/scribeapi_loc:1.0`)
 * CPU Units: 1024
 * Hard/Soft memory limits (MB): 1000
 * Port Mappings: 0:80
