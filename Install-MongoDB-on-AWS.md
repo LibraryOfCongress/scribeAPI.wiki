@@ -85,7 +85,6 @@ To have MongoDB startup automatically at boot issue the following command:
 sudo chkconfig mongod on
 ```
 
-Finally, create an Elastic IP and associate it with this EC2 instance so that it has a static IP.
 
 ## Backup
 This section is based on [Tutorial: Schedule Automated EBS Snapshots Using CloudWatch Events](http://docs.aws.amazon.com/AmazonCloudWatch/latest/events/TakeScheduledSnapshot.html)
