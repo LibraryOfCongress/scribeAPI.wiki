@@ -1,5 +1,13 @@
 # Deploy Scribe Web App on Amazon ECS
 
+## Security Groups
+Create the following security groups:
+* beyond-words-load-balancer (HTTP/TCP/80/Anywhere)
+* beyond-words-ecs-cluster (All TCP/TCP/0 - 65535/beyond-words-load-balancer)
+* beyond-words-mongodb (Custom TCP/TCP/27017/beyond-words-ecs-cluster?)
+
+
+
 ## Centralized Container Logs
 Create CloudWatch Log Group named `beyond-words-web`, set Expire Events After to something appropriate, for example 1 week.
  
@@ -37,7 +45,7 @@ Create a Cluster with the following settings:
 * Key pair: your key pair (if you want to ssh into it)
 * VPC: (your vpc)
 * Subnets: (add all your subnets on different AZs)
-* Security group: (proper security group so that they can connect to MongoDB instance and can be reached by Load Balancer)
+* Security group: beyond-words-ecs-cluster
 
 ## Create a Load Balancer
 Select "Application Load Balancer", then click "Continue".
@@ -45,7 +53,7 @@ Select "Application Load Balancer", then click "Continue".
 * Scheme: internet-facing
 * Load Balancer Protocol and Port: HTTP 80
 * Availability Zones: select all AZs
-* Security Group: (set proper security group)
+* Security Group: beyond-words-load-balancer
 * Target group: (New target group)
 * Advanced health check settings
   * Healthy threshold: 3
@@ -70,7 +78,7 @@ Click next:
 Now the application can be reached by the DNS name of your load balancer.
 
 ## Setup MongoDB
-Follow [Install MongoDB on AWS](https://github.com/LibraryOfCongress/scribeAPI/wiki/Install-MongoDB-on-AWS) to install MongoDB.
+Follow [Install MongoDB on AWS](https://github.com/LibraryOfCongress/scribeAPI/wiki/Install-MongoDB-on-AWS) to install MongoDB. Make sure to use security group `beyond-words-mongodb`.
 
 Add the user with the `userAdminAnyDatabase` role, and only that role, replacing password with your own:
 ```
