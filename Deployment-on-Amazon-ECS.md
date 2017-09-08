@@ -65,3 +65,63 @@ Click "Configure ELB" button to set up Elastic load balancing:
 * Target group name: (the target group you created in your Application Load Balancer)
 
 Now the application can be reached by the DNS name of your load balancer.
+
+## Setup MongoDB
+Follow [Install MongoDB on AWS](https://github.com/LibraryOfCongress/scribeAPI/wiki/Install-MongoDB-on-AWS) to install MongoDB.
+
+Add the user with the `userAdminAnyDatabase` role, and only that role, replacing password with your own:
+```
+mongo
+
+use admin
+
+db.addUser( { user: "root",
+              pwd: "password",
+              roles: [ "userAdminAnyDatabase" ] } )
+```
+
+Login as `root` user, add the user for Scribe app, replacing password with your own:
+
+```
+mongo -u root -p password admin
+
+# switched to db scribe_loc
+use scribe_loc
+
+db.addUser( { user: "scribe",
+              pwd: "password",
+              roles: [ "readWrite", "dbAdmin" ]
+            } )
+```
+
+
+Restart:
+```
+sudo service mongod restart
+``` 
+
+Before load a large set of subjects, create the following indexes in mongodb:
+
+```
+db.subjects.createIndex({subject_set_id: 1, "location.standard": 1, type: 1})
+db.subject_sets.createIndex({group_id: 1, key: 1})
+```
+
+## Set Up Scribe Project
+
+Inside of a Scribe docker container (`docker exec -it <container id> bash`), run the following command:
+```
+rake project:load[loc]
+rake project:create_lc_indexes
+```
+
+You can also load project content, workflow or subjects only:
+```
+rake project:load[loc,content]
+rake project:load[loc,workflows]
+rake project:load[loc,subjects]
+```
+
+## Upgrade
+
+Create a new revision of the task definition, update the Docker image tag. Update the service to use the new revision. Kill the existing tasks.
